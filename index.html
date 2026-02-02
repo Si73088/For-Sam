@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Samuel 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      max-width: 340px;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #ff6fa5;
+      margin-top: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background: #ffd6e8;
+      color: #ff4d88;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-600px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FIRST CARD -->
+  <div class="card" id="card">
+    <h1>Hey Samuel 💕</h1>
+
+    <p>
+      You make my days brighter, my laughs louder,<br>
+      and my heart very very full 🥺💗
+    </p>
+
+    <h2>Will you be my Valentine? 🌹</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES 💖</button>
+      <button class="no" onclick="moveNo(event)">umm…?</button>
+    </div>
+  </div>
+
+  <!-- YES CARD -->
+  <div class="card hidden" id="yesCard">
+    <h1>YAYYYYY 💘</h1>
+    <p>
+      I knew it 😌💞<br>
+      Happy Valentine’s, my favorite human 🥰
+    </p>
+    <p>
+      From ,<br>
+      <b>Deb 💌</b>
+    </p>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("card").classList.add("hidden");
+      document.getElementById("yesCard").classList.remove("hidden");
+
+      for (let i = 0; i < 25; i++) {
+        createHeart();
+      }
+    }
+
+    function moveNo(event) {
+      const btn = event.target;
+      btn.style.position = "fixed";
+
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+
+      btn.innerText = getCuteText();
+      btn.style.transform =
+        "scale(1.15) rotate(" + (Math.random() * 20 - 10) + "deg)";
+    }
+
+    function getCuteText() {
+      const texts = [
+        "hehe nope 🙈",
+        "are you sure?",
+        "are you really really sure? 💕",
+        "are you really sure? 😌",
+        "nopeee 💗",
+        "not this one 🏃‍♀️"
+      ];
+      return texts[Math.floor(Math.random() * texts.length)];
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
